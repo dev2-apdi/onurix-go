@@ -16,11 +16,18 @@ func main() {
 
 	data := strings.NewReader("client=AQUI_SU_CLIENT&key=AQUI_SU_KEY&phone=AQUI_EL_NUMERO_DE_CELULAR&app-name=AQUI_NOMBRE_APP&code=AQUI_CODIGO")
 	req, err := http.NewRequest("POST", "https://www.onurix.com/api/v1/2fa/verification-code", data)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	req.Header = headers
 
 	client := &http.Client{}
 	resp, err := client.Do(req)
-
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	defer resp.Body.Close()
 	body, err := ioutil.ReadAll(resp.Body)
 	if err != nil {

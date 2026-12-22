@@ -16,11 +16,18 @@ func main() {
 
 	data := strings.NewReader("client=AQUI_SU_CLIENT&key=AQUI_SU_KEY&name=AQUI_NOMBRE_GRUPO")
 	req, err := http.NewRequest("POST", "https://www.onurix.com/api/v1/group/create", data)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	req.Header = headers
 
 	client := &http.Client{}
 	resp, err := client.Do(req)
-
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	defer resp.Body.Close()
 	body, err := ioutil.ReadAll(resp.Body)
 	if err != nil {

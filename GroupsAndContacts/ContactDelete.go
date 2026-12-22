@@ -14,11 +14,18 @@ func main() {
 	}
 
 	req, err := http.NewRequest("DELETE", "https://www.onurix.com/api/v1/contacts/delete?client=AQUI_SU_ID&key=AQUI_SU_KEY&id=AQUI_ID_DE_CONTACTO", nil)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	req.Header = headers
 
 	client := &http.Client{}
 	resp, err := client.Do(req)
-
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	defer resp.Body.Close()
 	body, err := ioutil.ReadAll(resp.Body)
 	if err != nil {

@@ -13,11 +13,18 @@ func main() {
 	}
 
 	req, err := http.NewRequest("GET", "https://www.onurix.com/api/v1/my-ip", nil)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	req.Header = headers
 
 	client := &http.Client{}
 	resp, err := client.Do(req)
-
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	defer resp.Body.Close()
 	body, err := ioutil.ReadAll(resp.Body)
 
