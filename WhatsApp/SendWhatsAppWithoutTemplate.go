@@ -13,13 +13,28 @@ func main() {
 	method := "POST"
 
 	payload := strings.NewReader(`{
-    "from_phone_meta_id": "AQUI_EL_META_ID_DEL_TELEFONO",
     "phone": "AQUI_EL_TELEFONO_DESTINO",
     "message": {
         "type" : "text",
         "value": "AQUI_EL_MENSAJE"
     }
 }`)
+
+	// Para enviar un archivo, quite los comentarios de este bloque. Tipos: "image", "document", "video" o "audio".
+	// - link: o "meta_media_id" con el ID de un archivo ya subido a Meta, nunca ambos
+	// - filename: solo para "document", donde es obligatorio
+	// - caption: opcional, hasta 1024 caracteres. No aplica a "audio"
+	// payload = strings.NewReader(`{
+	//     "phone": "AQUI_EL_TELEFONO_DESTINO",
+	//     "message": {
+	//         "type": "document",
+	//         "value": {
+	//             "link": "AQUI_URL_HTTPS_PUBLICA_DEL_ARCHIVO",
+	//             "filename": "AQUI_NOMBRE_DEL_ARCHIVO.pdf",
+	//             "caption": "AQUI_TEXTO_QUE_ACOMPANA_AL_ARCHIVO"
+	//         }
+	//     }
+	// }`)
 
 	client := &http.Client{}
 	req, err := http.NewRequest(method, url, payload)

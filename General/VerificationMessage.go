@@ -1,30 +1,47 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
+	"net/url"
 )
 
 func main() {
 
-	headers := map[string][]string{
-		"Content-Type": []string{"application/x-www-form-urlencoded"},
-		"Accept":       []string{"application/json"},
+	params := url.Values{
+		"client": {"AQUI_SU_CLIENT"},
+		"key":    {"AQUI_SU_KEY"},
+		"id":     {"AQUI_ID_DEL_ENVIO"}, // El primer "id" de la respuesta del envio. No es el "id" que esta dentro de "data"
+		"limit":  {"50"},                // Mensajes por pagina, maximo 100
 	}
 
-	req, err := http.NewRequest("GET", "https://www.onurix.com/api/v1/messages-state?client=AQUI_SU_CLIENT&key=AQUI_SU_KEY&id=AQUI_SU_MENSAJE_ID", nil)
-	req.Header = headers
+	for {
+		resp, err := http.Get("https://www.onurix.com/api/v1/messages-state?" + params.Encode())
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+		body, err := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+		fmt.Println(string(body))
 
-	client := &http.Client{}
-	resp, err := client.Do(req)
-
-	defer resp.Body.Close()
-	body, err := ioutil.ReadAll(resp.Body)
-
-	if err != nil {
-		fmt.Println(err)
-		return
+		var page struct {
+			NextPage string `json:"next_page"`
+		}
+		if err := json.Unmarshal(body, &page); err != nil {
+			fmt.Println(err)
+			return
+		}
+		// Una pagina puede llegar vacia: solo next_page en null indica que no hay mas mensajes
+		if page.NextPage == "" {
+			return
+		}
+		params.Set("page", page.NextPage)
 	}
-	fmt.Println(string(body))
 }

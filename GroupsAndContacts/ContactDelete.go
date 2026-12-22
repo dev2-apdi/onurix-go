@@ -13,7 +13,7 @@ func main() {
 		"Accept":       []string{"application/json"},
 	}
 
-	req, err := http.NewRequest("DELETE", "https://www.onurix.com/api/v1/contacts/delete?client=AQUI_SU_ID&key=AQUI_SU_KYE&id=AQUI_ID_DE_CONTACTO", nil)
+	req, err := http.NewRequest("DELETE", "https://www.onurix.com/api/v1/contacts/delete?client=AQUI_SU_ID&key=AQUI_SU_KEY&id=AQUI_ID_DE_CONTACTO", nil)
 	req.Header = headers
 
 	client := &http.Client{}
