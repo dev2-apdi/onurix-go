@@ -64,12 +64,12 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 | :------------------------------ | :----- | :--------------------------------------- |
 | `AssociateContactToGroup.go`    | `POST` | Asocia un contacto a un grupo.           |
 | `ContactCreate.go`              | `POST` | Crea un nuevo contacto.                  |
-| `ContactDelete.go`              | `POST` | Elimina un contacto.                     |
+| `ContactDelete.go`              | `DELETE` | Elimina un contacto.                     |
 | `ContactGroupList.go`           | `GET`  | Lista los contactos de un grupo.         |
 | `ContactUpdate.go`              | `POST` | Actualiza la información de un contacto. |
-| `DissasociateContactToGroup.go` | `POST` | Desasocia un contacto de un grupo.       |
+| `DissasociateContactToGroup.go` | `DELETE` | Desasocia un contacto de un grupo.       |
 | `GroupCreate.go`                | `POST` | Crea un nuevo grupo de contactos.        |
-| `GroupDelete.go`                | `POST` | Elimina un grupo de contactos.           |
+| `GroupDelete.go`                | `DELETE` | Elimina un grupo de contactos.           |
 | `GroupList.go`                  | `GET`  | Lista todos los grupos de la cuenta.     |
 | `GroupUpdate.go`                | `POST` | Actualiza el nombre de un grupo.         |
 
@@ -82,7 +82,7 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 ### URL
 | Archivo           | Método | Descripción                                |
 | :---------------- | :----- | :----------------------------------------- |
-| `Statistics.go`   | `GET`  | Obtiene las estadísticas de una URL corta. |
+| `Statistics.go`   | `POST` | Obtiene las estadísticas de una URL corta. |
 | `URLShortener.go` | `POST` | Crea una URL corta.                        |
 
 ### WhatsApp
@@ -149,7 +149,7 @@ Para usar los ejemplos, necesitas reemplazar los valores de los placeholders (`A
 | **Llamadas** | `audio-code`         | ID de un audio previamente cargado en la plataforma.                                     |
 | **URL**      | `url-long`           | La URL original que deseas acortar.                                                      |
 | **URL**      | `alias`              | (Opcional) Alias personalizado para la URL corta.                                        |
-| **WhatsApp** | `templateId`         | ID de la plantilla de WhatsApp aprobada por Meta (para envíos con plantilla).            |
+| **WhatsApp** | `template-id`        | ID de la plantilla de WhatsApp aprobada por Meta (para envíos con plantilla).            |
 | **WhatsApp** | `data`               | Un mapa (map) de Go que se convertirá a JSON con los valores para la plantilla.          |
 | **WhatsApp** | `message`            | Objeto JSON con el tipo (`text`, `image`, `document`, `video` o `audio`) y el valor del mensaje (para envíos sin plantilla). Para un archivo, el valor es un objeto con `link` o `meta_media_id`. |
 
